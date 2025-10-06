@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "ABCRetailers.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "..\\ABCRetailers_Functions\\ABCRetailers_Functions.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]
