@@ -1,13 +1,12 @@
-﻿using ABCRetailers.Models;
+﻿using Microsoft.AspNetCore.Mvc;
+using ABCRetailers.Models;
 using ABCRetailers.Services;
-using Microsoft.AspNetCore.Mvc;
 
 namespace ABCRetailers.Controllers
 {
     public class UploadController : Controller
     {
         private readonly IFunctionsApi _api;
-
         public UploadController(IFunctionsApi api) => _api = api;
 
         public IActionResult Index() => View(new FileUploadModel());
@@ -30,6 +29,7 @@ namespace ABCRetailers.Controllers
                     model.OrderId,
                     model.CustomerName
                 );
+
                 TempData["Success"] = $"File uploaded successfully! File name: {fileName}";
                 return View(new FileUploadModel());
             }

@@ -1,23 +1,20 @@
-﻿using ABCRetailers.Models.ViewModels;
-using ABCRetailers.Services;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ABCRetailers.Models;
-using System.Text.Json;
-using Microsoft.Build.Framework;
+using ABCRetailers.Models.ViewModels;
+using ABCRetailers.Services;
 
 namespace ABCRetailers.Controllers
 {
     public class OrderController : Controller
     {
         private readonly IFunctionsApi _api;
-
         public OrderController(IFunctionsApi api) => _api = api;
 
         // LIST
         public async Task<IActionResult> Index()
         {
             var orders = await _api.GetOrdersAsync();
-            return View(orders.OrderByDescending(o => o.OrderDate).ToList());
+            return View(orders.OrderByDescending(o => o.OrderDateUtc).ToList());
         }
 
         // CREATE (GET)
@@ -102,7 +99,7 @@ namespace ABCRetailers.Controllers
 
             try
             {
-                await _api.UpdateOrderStatusAsync(posted.OrderID, posted.Status.ToString());
+                await _api.UpdateOrderStatusAsync(posted.Id, posted.Status.ToString());
                 TempData["Success"] = "Order updated successfully!";
                 return RedirectToAction(nameof(Index));
             }
@@ -174,6 +171,5 @@ namespace ABCRetailers.Controllers
             model.Customers = await _api.GetCustomersAsync();
             model.Products = await _api.GetProductsAsync();
         }
-
     }
 }

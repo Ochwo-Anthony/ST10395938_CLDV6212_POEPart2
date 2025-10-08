@@ -1,4 +1,5 @@
-﻿@model ABCRetailers.Models.Product
+﻿<!-- Views/Product/Edit.cshtml -->
+@model ABCRetailers.Models.Product
 @{
     ViewData["Title"] = "Edit Product";
 }
@@ -11,22 +12,21 @@
             </div>
             <div class="card-body">
                 <form asp-action="Edit" method="post" enctype="multipart/form-data">
-                    <input type="hidden" asp-for="RowKey" />
-                    <input type="hidden" asp-for="PartitionKey" />
-                    <input type="hidden" asp-for="ETag" />
-                    <input type="hidden" asp-for="Timestamp" />
-                    <input type="hidden" asp-for="ImageURL" />
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id" />
 
                     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
                     <div class="mb-3">
                         <label asp-for="ProductName" class="form-label"></label>
                         <input asp-for="ProductName" class="form-control" />
+                        <span asp-validation-for="ProductName" class="text-danger"></span>
                     </div>
 
                     <div class="mb-3">
                         <label asp-for="Description" class="form-label"></label>
                         <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
                     </div>
 
                     <div class="row">
@@ -34,21 +34,24 @@
                             <label asp-for="Price" class="form-label"></label>
                             <div class="input-group">
                                 <span class="input-group-text">$</span>
-                                <input asp-for="Price" class="form-control" type="number" step="0.01" min="0" />
+                                <input asp-for="Price" class="form-control" type="number" step="0.01" min="0.01" id="Price" />
                             </div>
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                            <p class="mt-1"><strong>Preview Price:</strong> <span id="pricePreview">@Model.Price.ToString("C")</span></p>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label asp-for="StockAvailable" class="form-label"></label>
                             <input asp-for="StockAvailable" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="StockAvailable" class="text-danger"></span>
                         </div>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Current Image</label>
                         <div class="mb-2">
-                            @if (!string.IsNullOrEmpty(Model.ImageURL))
+                            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
                             {
-                                <img src="@Model.ImageURL" alt="@Model.ProductName" class="img-thumbnail" style="max-width:200px;" />
+                                <img src="@Model.ImageUrl" alt="Product Image" class="img-thumbnail" style="max-width:200px;" />
                             }
                             else
                             {
@@ -57,14 +60,14 @@
                                 </div>
                             }
                         </div>
-                        <label for="imageFile" class="form-label">Upload New Image</label>
+                        <label for="imageFile" class="form-label">Replace Image</label>
                         <input type="file" name="imageFile" id="imageFile" class="form-control" accept="image/*" />
                     </div>
 
                     <div class="d-flex justify-content-end">
                         <a asp-action="Index" class="btn btn-light me-2">Cancel</a>
                         <button type="submit" class="btn btn-success shadow-sm">
-                            <i class="fas fa-save"></i> Update Product
+                            <i class="fas fa-save"></i> Save Changes
                         </button>
                     </div>
                 </form>
@@ -91,3 +94,15 @@
         </div>
     </div>
 </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        document.getElementById("Price").addEventListener("input", function () {
+            const v = parseFloat(this.value || 0);
+            document.getElementById("pricePreview").textContent = "$" + (isNaN(v) ? "0.00" : v.toFixed(2));
+        });
+    </script>
+}

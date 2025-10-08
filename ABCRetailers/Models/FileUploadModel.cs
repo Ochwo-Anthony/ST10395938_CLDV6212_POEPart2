@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿// Models/FileUploadModel.cs
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace ABCRetailers.Models
 {
@@ -13,6 +15,5 @@ namespace ABCRetailers.Models
 
         [Display(Name = "Customer Name")]
         public string? CustomerName { get; set; }
-
     }
 }

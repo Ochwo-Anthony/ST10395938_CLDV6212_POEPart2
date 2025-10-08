@@ -1,8 +1,9 @@
-using System.Diagnostics;
-using ABCRetailers.Models;
+﻿using ABCRetailers.Models;
 using ABCRetailers.Models.ViewModels;
-using ABCRetailers.Services;
+using ABCRetailers.Services;           // IFunctionsApi
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Logging;
+using System.Diagnostics;
 
 namespace ABCRetailers.Controllers
 {
@@ -16,6 +17,7 @@ namespace ABCRetailers.Controllers
             _api = api;
             _logger = logger;
         }
+
         public async Task<IActionResult> Index()
         {
             try
@@ -38,6 +40,7 @@ namespace ABCRetailers.Controllers
                     CustomerCount = customers.Count,
                     OrderCount = orders.Count
                 };
+
                 return View(vm);
             }
             catch (Exception ex)
@@ -49,12 +52,10 @@ namespace ABCRetailers.Controllers
             }
         }
 
-            public IActionResult Privacy() => View();
+        public IActionResult Privacy() => View();
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
             => View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
-
 }
-

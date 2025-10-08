@@ -7,7 +7,7 @@
         "Action": "Start"
       },
       {
-        "Path": "..\\ABCRetailers_Functions\\ABCRetailers_Functions.csproj",
+        "Path": "..\\ABCRetailers.Functions\\ABCRetailers.Functions.csproj",
         "Action": "Start"
       }
     ]

@@ -1,6 +1,6 @@
-﻿using ABCRetailers.Services;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ABCRetailers.Models;
+using ABCRetailers.Services;
 
 namespace ABCRetailers.Controllers
 {
@@ -30,7 +30,7 @@ namespace ABCRetailers.Controllers
             try
             {
                 var saved = await _api.CreateProductAsync(product, imageFile);
-                TempData["Success"] = $"Product '{saved.ProductName}' created successfully with price {saved.Price:C}";
+                TempData["Success"] = $"Product '{saved.ProductName}' created successfully with price {saved.Price:C}!";
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception ex)
@@ -54,7 +54,7 @@ namespace ABCRetailers.Controllers
             if (!ModelState.IsValid) return View(product);
             try
             {
-                var updated = await _api.UpdateProductAsync(product.ProductId, product, imageFile);
+                var updated = await _api.UpdateProductAsync(product.Id, product, imageFile);
                 TempData["Success"] = $"Product '{updated.ProductName}' updated successfully!";
                 return RedirectToAction(nameof(Index));
             }
@@ -80,7 +80,5 @@ namespace ABCRetailers.Controllers
             }
             return RedirectToAction(nameof(Index));
         }
-
-
     }
 }

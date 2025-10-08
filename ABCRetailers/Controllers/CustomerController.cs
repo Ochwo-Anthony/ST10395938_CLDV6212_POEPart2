@@ -1,13 +1,12 @@
-﻿using ABCRetailers.Services;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ABCRetailers.Models;
+using ABCRetailers.Services;
 
 namespace ABCRetailers.Controllers
 {
     public class CustomerController : Controller
     {
         private readonly IFunctionsApi _api;
-
         public CustomerController(IFunctionsApi api) => _api = api;
 
         public async Task<IActionResult> Index()
@@ -48,7 +47,7 @@ namespace ABCRetailers.Controllers
             if (!ModelState.IsValid) return View(customer);
             try
             {
-                await _api.UpdateCustomerAsync(customer.CustomerId, customer);
+                await _api.UpdateCustomerAsync(customer.Id, customer);
                 TempData["Success"] = "Customer updated successfully!";
                 return RedirectToAction(nameof(Index));
             }
@@ -69,10 +68,9 @@ namespace ABCRetailers.Controllers
             }
             catch (Exception ex)
             {
-                TempData["Error"] = $"Error deleting customer: {ex.Message!}";              
+                TempData["Error"] = $"Error deleting customer: {ex.Message}";
             }
             return RedirectToAction(nameof(Index));
         }
     }
 }
-

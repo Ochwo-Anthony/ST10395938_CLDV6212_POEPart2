@@ -1,4 +1,5 @@
-﻿namespace ABCRetailers.Models.ViewModels
+﻿// Models/ViewModels/HomeViewModel.cs
+namespace ABCRetailers.Models.ViewModels
 {
     public class HomeViewModel
     {

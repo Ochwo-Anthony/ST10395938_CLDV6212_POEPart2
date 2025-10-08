@@ -10,30 +10,44 @@
     </a>
 </div>
 
-@if (Model.Any())
+@if (Model != null && Model.Any())
 {
     <div class="row g-4">
         @foreach (var product in Model)
         {
+            var shortId = !string.IsNullOrWhiteSpace(product?.Id)
+            ? (product.Id.Length > 8 ? product.Id[..8] + "…" : product.Id)
+            : "-";
+            var desc = product?.Description ?? "";
             <div class="col-lg-3 col-md-4 col-sm-6">
                 <div class="card h-100 shadow-sm border-0">
                     <div class="card-header bg-success text-white text-center">
-                        <h6 class="mb-0">@product.ProductName</h6>
+                        <h6 class="mb-0">@product?.ProductName</h6>
                     </div>
-                    <img src="@product.ImageURL" class="card-img-top" alt="@product.ProductName" style="height:180px; object-fit:cover;">
+                    @if (!string.IsNullOrWhiteSpace(product?.ImageUrl))
+                    {
+                        <img src="@product.ImageUrl" class="card-img-top" alt="@product.ProductName" style="height:180px; object-fit:cover;">
+                    }
+                    else
+                    {
+                        <div class="d-flex align-items-center justify-content-center bg-light" style="height:180px;">
+                            <i class="fas fa-image text-muted fa-2x"></i>
+                        </div>
+                    }
                     <div class="card-body text-center">
-                        <p class="text-muted small mb-1">@((product.Description.Length > 50) ? product.Description.Substring(0, 50) + "..." : product.Description)</p>
-                        <p class="fw-bold text-success">@product.Price.ToString("C")</p>
-                        <span class="badge bg-@(product.StockAvailable > 10 ? "success" : product.StockAvailable > 0 ? "warning" : "danger")">
-                            Stock: @product.StockAvailable
+                        <p class="text-muted small mb-1">@((desc.Length > 50) ? desc.Substring(0, 50) + "…" : desc)</p>
+                        <p class="fw-bold text-success">@product?.Price.ToString("C")</p>
+                        <span class="badge bg-@(product?.StockAvailable > 10 ? "success" : product?.StockAvailable > 0 ? "warning" : "danger")">
+                            Stock: @product?.StockAvailable
                         </span>
                     </div>
                     <div class="card-footer text-center bg-light">
                         <div class="btn-group" role="group">
-                            <a asp-action="Edit" asp-route-id="@product.RowKey" class="btn btn-sm btn-outline-success">
+                            <a asp-action="Edit" asp-route-id="@product?.Id" class="btn btn-sm btn-outline-success" title="Edit">
                                 <i class="fas fa-edit"></i>
                             </a>
-                            <button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmDelete('@product.RowKey', '@product.ProductName')">
+                            <button type="button" class="btn btn-sm btn-outline-danger"
+                                    onclick="confirmDelete('@product?.Id','@product?.ProductName')" title="Delete">
                                 <i class="fas fa-trash"></i>
                             </button>
                         </div>
@@ -75,8 +89,8 @@ else
 @section Scripts {
     <script>
         function confirmDelete(productId, productName) {
-            document.getElementById('productName').textContent = productName;
-            document.getElementById('deleteForm').action = '/Product/Delete/' + productId;
+            document.getElementById('productName').textContent = productName || '';
+            document.getElementById('deleteForm').action = '/Product/Delete/' + (productId || '');
             new bootstrap.Modal(document.getElementById('deleteModal')).show();
         }
     </script>
